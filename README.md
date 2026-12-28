@@ -16,6 +16,7 @@ Enter any public GitHub username or profile URL and get an instant analytics das
 
 - **Profile** — avatar, bio, followers, following, public repository count
 - **Language distribution** — percentage breakdown of every language across all repositories
+- **GitHub grade** — a grade from S to C based on public activity
 - **Repository statistics** — total stars, forks, largest repo, most starred, most recently updated
 - **Top repositories** — ranked by stars with descriptions, languages, and activity
 - **Developer insights** — data-driven observations from real repository data
@@ -38,6 +39,7 @@ github-developer-analytics/
 │   │   └── _redirects            # Netlify SPA routing
 │   ├── src/
 │   │   ├── components/
+│   │   │   ├── GitHubGrade.jsx
 │   │   │   ├── Insights.jsx
 │   │   │   ├── LanguageBars.jsx
 │   │   │   ├── RepoHighlights.jsx
@@ -52,6 +54,8 @@ github-developer-analytics/
 │   │   │   └── Repositories.jsx  # All repositories browser
 │   │   ├── App.jsx
 │   │   ├── api.js                # GitHub API calls + analytics logic
+│   │   ├── grade.js              # GitHub grade formula
+│   │   ├── grade.test.js         # Tests for the grade
 │   │   ├── index.css
 │   │   └── main.jsx
 │   ├── index.html
@@ -76,6 +80,23 @@ npm run dev
 ```
 
 Opens at `http://localhost:5173`. All analytics work immediately — no configuration needed.
+
+---
+
+## GitHub Grade
+
+The analytics page shows a grade: S, A+, A, A-, B+, B, B-, C+ or C. It uses the formula from [github-readme-stats](https://github.com/anuraghazra/github-readme-stats) and is not an official GitHub score.
+
+| Public activity | Weight |
+|---|---|
+| Stars on your own repositories | 4 |
+| Pull requests | 3 |
+| Commits in the last 365 days | 2 |
+| Issues | 1 |
+| Reviews on other people's pull requests | 1 |
+| Followers | 1 |
+
+Run its tests with `npm test` inside `website/`. GitHub limits searches to about 10 a minute without a token, and each grade uses 4.
 
 ---
 
