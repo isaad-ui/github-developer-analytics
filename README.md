@@ -59,6 +59,8 @@ github-developer-analytics/
 │   └── vite.config.js
 │
 ├── main.py                       # Python terminal version
+├── retry_logic.py                # Retries and rate-limit handling for main.py
+├── requirements.txt              # Python dependencies
 ├── netlify.toml                  # Netlify build configuration
 └── README.md
 ```
@@ -90,7 +92,7 @@ The search accepts both:
 ## Python Terminal Version
 
 ```bash
-pip install requests
+pip install -r requirements.txt
 python main.py
 ```
 
