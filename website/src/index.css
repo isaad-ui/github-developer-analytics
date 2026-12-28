@@ -631,6 +631,28 @@ img { display:block; max-width:100%; }
 }
 
 /* ============================================================
+   GITHUB GRADE
+============================================================ */
+.grade-body { display:flex; align-items:center; gap:var(--sp-8); }
+.grade-ring { position:relative; width:120px; height:120px; flex-shrink:0; }
+.grade-ring svg { width:100%; height:100%; transform:rotate(-90deg); }
+.grade-ring circle { fill:none; stroke-width:8; }
+.grade-track { stroke:var(--bg-hover); }
+.grade-fill  { stroke:var(--ac); stroke-linecap:round; }
+.grade-letter {
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+  font-family:var(--font-mono); font-size:var(--sz-3xl); font-weight:600;
+}
+.grade-details { flex:1; min-width:0; }
+.grade-list { display:grid; grid-template-columns:repeat(3,1fr); gap:var(--sp-4); }
+.grade-list dt { font-size:var(--sz-xs); color:var(--tx-secondary); margin-bottom:var(--sp-1); }
+.grade-list dd { margin:0; font-family:var(--font-mono); font-size:var(--sz-xl); line-height:1; }
+.grade-help { margin-top:var(--sp-5); font-size:var(--sz-sm); color:var(--tx-secondary); line-height:1.65; }
+.grade-help summary { cursor:pointer; color:var(--tx-link); }
+.grade-help p { margin-top:var(--sp-2); }
+.grade-message { font-size:var(--sz-sm); color:var(--tx-secondary); line-height:1.65; }
+
+/* ============================================================
    LANGUAGE BARS
 ============================================================ */
 .lang-list { display:flex; flex-direction:column; gap:var(--sp-3); }
@@ -791,6 +813,9 @@ footer { margin-top:auto; border-top:1px solid var(--bd); padding:var(--sp-8) 0;
 }
 @media (max-width:500px) {
   .nav-cta { display:none; }
+  .grade-body { flex-direction:column; align-items:stretch; gap:var(--sp-5); }
+  .grade-ring { align-self:center; }
+  .grade-list { grid-template-columns:repeat(2,1fr); }
   .stats-grid { grid-template-columns:repeat(2,1fr); }
   .repo-updated { margin-left:0; }
   .analytics-footer-cta { flex-direction:column; }
