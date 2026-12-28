@@ -5,6 +5,7 @@ import {
   calcStats, calcInsights, topRepos, buildInsights, GitHubError,
 } from "../api.js";
 import UserProfile    from "../components/UserProfile.jsx";
+import GitHubGrade    from "../components/GitHubGrade.jsx";
 import StatsGrid      from "../components/StatsGrid.jsx";
 import LanguageBars   from "../components/LanguageBars.jsx";
 import RepoHighlights from "../components/RepoHighlights.jsx";
@@ -106,6 +107,7 @@ export default function Analytics() {
             </div>
 
             <UserProfile    user={state.data.user} />
+            <GitHubGrade    user={state.data.user} repos={state.data.repos} token={token} />
             <StatsGrid      stats={state.data.stats} insights={state.data.insights} />
             <LanguageBars   languages={state.data.languages} />
             <RepoHighlights stats={state.data.stats} />

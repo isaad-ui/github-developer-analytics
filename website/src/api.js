@@ -68,6 +68,29 @@ export async function getRepositories(username, token) {
   return repos;
 }
 
+// Counts results from GitHub's search API without downloading them
+async function searchCount(kind, query, token) {
+  const url = `${BASE}/search/${kind}?per_page=1&q=${encodeURIComponent(query)}`;
+  const data = await ghFetch(url, token);
+  if (data.incomplete_results)
+    throw new GitHubError("GitHub search timed out. Try again in a minute.", 503);
+  return data.total_count;
+}
+
+// Public activity used for the GitHub grade. Commits cover the last 365 days.
+export async function getActivity(username, token) {
+  const yearAgo = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  const [commits, prs, issues, reviews] = await Promise.all([
+    searchCount("commits", `author:${username} author-date:>=${yearAgo}`, token),
+    searchCount("issues", `author:${username} type:pr`, token),
+    searchCount("issues", `author:${username} type:issue`, token),
+    searchCount("issues", `reviewed-by:${username} -author:${username} type:pr`, token),
+  ]);
+  return { commits, prs, issues, reviews };
+}
+
 // mirrors analyze_languages() + calculate_language_percentages()
 export function analyzeLanguages(repos) {
   const counts = {};
